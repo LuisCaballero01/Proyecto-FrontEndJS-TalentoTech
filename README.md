@@ -1,0 +1,2 @@
+## Web de LLN
+Este proyecto es una página web básica creada como parte de un curso FrontEnd con JavaScript. El objetivo es utilizar HTML para crear una estructura haciendo uso de etiquetas semánticas para tener el contenido organizado y luego utilizar CSS y JavaScript para darle atractivo y funcionalidad básica.
