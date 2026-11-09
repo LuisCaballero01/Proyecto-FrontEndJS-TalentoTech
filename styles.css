@@ -1,6 +1,6 @@
 body{
     background-color: beige;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Montserrat, sans-serif;
     margin:0;
     color: #2b2b2b;
 }
@@ -13,10 +13,29 @@ header{
 h1{
     margin:0;
 }
+header h1{
+    font-family: 'Press Start 2P', monospace;
+}
 footer{
     background-color: #333333;
     color:#f5f5f0;
     padding:20px;
+}
+footer ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+footer a{
+    text-decoration: none;
+    color: #f5f5f0;
+}
+footer a:hover{
+    text-decoration: underline;
+}
+nav{
+    background-color: #444444;
+    padding: 10px 0px;
 }
 nav ul{ /*Solo los ul dentro de un nav*/
     list-style: none; /*Les quita el circulo que los lista*/
@@ -25,10 +44,6 @@ nav ul{ /*Solo los ul dentro de un nav*/
     display: flex;
     gap: 30px; /*Separación entre cada elemento*/
     justify-content: center; /*Justifica el contenido centrandolo*/
-}
-nav{
-    background-color: #444444;
-    padding: 10px 0px;
 }
 nav a{
     text-decoration: none; /*Le saca el subrayado a los enlaces*/
