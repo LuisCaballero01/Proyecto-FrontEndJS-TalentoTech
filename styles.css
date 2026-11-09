@@ -1,0 +1,39 @@
+body{
+    background-color: beige;
+    font-family: Arial, Helvetica, sans-serif;
+    margin:0;
+    color: #2b2b2b;
+}
+header{
+    background-color: #333333;
+    color: #f5f5f0;
+    text-align: center; /*Alínea el texto al centro*/
+    padding: 30px;
+}
+h1{
+    margin:0;
+}
+footer{
+    background-color: #333333;
+    color:#f5f5f0;
+    padding:20px;
+}
+nav ul{ /*Solo los ul dentro de un nav*/
+    list-style: none; /*Les quita el circulo que los lista*/
+    padding: 0;
+    margin:0;
+    display: flex;
+    gap: 30px; /*Separación entre cada elemento*/
+    justify-content: center; /*Justifica el contenido centrandolo*/
+}
+nav{
+    background-color: #444444;
+    padding: 10px 0px;
+}
+nav a{
+    text-decoration: none; /*Le saca el subrayado a los enlaces*/
+    color:#f5f5f0;
+}
+nav a:hover{ /*:hover -> cuando el mouse está encima*/
+    color:tomato;
+}
