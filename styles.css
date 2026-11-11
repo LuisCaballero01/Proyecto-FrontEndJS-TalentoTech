@@ -72,7 +72,7 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
 }
 .resenas{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /*250px mínimo de tamaño por columna, y que se autocomplete la cantidad de columnas según los que entren y les asigne a todos el mismo espacio en pantalla (1 fracción)*/
     gap: 20px;
 }
 .resenas article{
@@ -82,4 +82,78 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
 }
 .resenas blockquote{
     margin: 0px;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+form label{
+    display: block;
+}
+input[type="email"], input[type="text"], select, textarea{
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px;
+    border: 1px solid #999999;
+    border-radius: 6px;
+    font-family: inherit; /*Para que usen la fuente del Body*/
+    outline: none;
+}
+input:focus, select:focus, textarea:focus{
+    border-color: tomato;
+}
+fieldset{
+    flex: 0 0 100px;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+fieldset label{ /*Centra los inputs radio y el texto de manera correcta*/
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 2.2em;
+    margin: 0 auto;
+}
+fieldset input[type="radio"]{
+    margin:0px;
+}
+.puntuaciones{
+    display: flex;
+    flex-wrap: wrap;
+    align-self: center;
+    gap: 30px;
+}
+
+textarea{
+    resize: vertical;
+}
+.fila{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+button[type="submit"]{
+    align-self: center;
+    padding: 5px;
+    font-family: inherit;
+    border-radius: 10px;
+}
+button[type="submit"]:hover{
+    background-color: #444444;
+    color: #f5f5f0;
+    cursor: pointer;
+}
+@media (min-width:768px){
+    .fila{
+        flex-direction: row; /*Si la pantalla es ancha, se colocan una al lado de la otra*/
+    }
+    .fila .campo{
+        flex: 1; /*Si la pantalla es ancha, los campos se dividen el tamaño en partes iguales*/
+    }
+    form{
+        max-width: 600px;
+        margin:0 auto;
+    }
 }
