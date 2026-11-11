@@ -15,6 +15,7 @@ h1{
 }
 header h1{
     font-family: 'Press Start 2P', monospace;
+    font-size: 1.1rem;
 }
 main{
     padding: 20px;
@@ -41,11 +42,12 @@ nav{
     padding: 10px 0px;
 }
 nav ul{ /*Solo los ul dentro de un nav*/
+    flex-wrap: wrap;
     list-style: none; /*Les quita el circulo que los lista*/
     padding: 0;
     margin:0;
     display: flex;
-    gap: 30px; /*Separación entre cada elemento*/
+    gap: 15px 20px; /*Separación entre cada elemento*/
     justify-content: center; /*Justifica el contenido centrandolo*/
 }
 nav a{
@@ -70,9 +72,20 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
     max-width: 100%;
     height: auto;
 }
+.videos_youtube{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /*300px de mínimo porqueque es el del iframe que permite que se vea el cartel de 'ver en youtube'*/
+    gap: 20px;
+
+}
+iframe{
+    aspect-ratio: 16/9;
+    width: 100%;
+    border: 0;
+}
 .resenas{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /*250px mínimo de tamaño por columna, y que se autocomplete la cantidad de columnas según los que entren y les asigne a todos el mismo espacio en pantalla (1 fracción)*/
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); /*250px mínimo de tamaño por columna o el 100% del contenedor en caso de que haya menos espacio que 250px, y que se autocomplete la cantidad de columnas según los que entren y les asigne a todos el mismo espacio en pantalla (1 fracción)*/
     gap: 20px;
 }
 .resenas article{
@@ -125,7 +138,6 @@ fieldset input[type="radio"]{
     align-self: center;
     gap: 30px;
 }
-
 textarea{
     resize: vertical;
 }
@@ -146,6 +158,9 @@ button[type="submit"]:hover{
     cursor: pointer;
 }
 @media (min-width:768px){
+    header h1{
+        font-size: 2rem;
+    }
     .fila{
         flex-direction: row; /*Si la pantalla es ancha, se colocan una al lado de la otra*/
     }
@@ -157,3 +172,6 @@ button[type="submit"]:hover{
         margin:0 auto;
     }
 }
+/* * {
+    outline: 1px solid red;
+} */
