@@ -1,6 +1,6 @@
 body{
     background-color: beige;
-    font-family: Montserrat, sans-serif;
+    font-family: "Momo Trust Display",Montserrat, sans-serif;
     margin:0;
     color: #2b2b2b;
 }
@@ -10,12 +10,14 @@ header{
     text-align: center; /*Alínea el texto al centro*/
     padding: 30px;
 }
-h1{
+h2{
     margin:0;
 }
-header h1{
-    font-family: 'Press Start 2P', monospace;
-    font-size: 1.1rem;
+header p{ /*Degradado lineal para el texto que acompaña el logo de la web*/
+    background: linear-gradient(90deg, #c309b8, #cc0034);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
 }
 main{
     padding: 20px;
@@ -68,6 +70,9 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
     padding: 20px;
     border-radius: 10px;
 }
+/* .cards a{
+    text-align: end;
+} */
 .cards img{
     max-width: 100%;
     height: auto;
