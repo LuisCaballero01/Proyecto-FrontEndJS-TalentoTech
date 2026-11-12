@@ -154,6 +154,7 @@ fieldset input[type="radio"]{
 }
 textarea{
     resize: vertical;
+    max-height: 300px;
 }
 .fila{
     display: flex;
