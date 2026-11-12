@@ -10,6 +10,14 @@ header{
     text-align: center; /*Alínea el texto al centro*/
     padding: 30px;
 }
+header h1{
+    margin: 0;
+}
+header img{
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+}
 h2{
     margin:0;
 }
@@ -18,6 +26,7 @@ header p{ /*Degradado lineal para el texto que acompaña el logo de la web*/
     background-clip: text;
     -webkit-background-clip: text;
     color: transparent;
+    display: inline-block;
 }
 main{
     padding: 20px;
@@ -79,7 +88,7 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
 }
 .videos_youtube{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /*300px de mínimo porqueque es el del iframe que permite que se vea el cartel de 'ver en youtube'*/
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /*300px de mínimo porque es el del iframe que permite que se vea el cartel de 'ver en youtube'*/
     gap: 20px;
 
 }
@@ -163,9 +172,6 @@ button[type="submit"]:hover{
     cursor: pointer;
 }
 @media (min-width:768px){
-    header h1{
-        font-size: 2rem;
-    }
     .fila{
         flex-direction: row; /*Si la pantalla es ancha, se colocan una al lado de la otra*/
     }
