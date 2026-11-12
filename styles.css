@@ -172,6 +172,11 @@ button[type="submit"]:hover{
     color: #f5f5f0;
     cursor: pointer;
 }
+#boton-subir{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+}
 @media (min-width:768px){
     .fila{
         flex-direction: row; /*Si la pantalla es ancha, se colocan una al lado de la otra*/
