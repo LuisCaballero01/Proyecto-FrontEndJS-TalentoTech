@@ -1,12 +1,12 @@
 body{
-    background-color: beige;
-    font-family: "Momo Trust Display",Montserrat, sans-serif;
+    background-color: #0d0d0d;
+    font-family: "Momo Trust Display", sans-serif;
     margin:0;
-    color: #2b2b2b;
+    color: #ffffff;
 }
 header{
-    background-color: #333333;
-    color: #f5f5f0;
+    background-color: #0d0d0d;
+    color: #ffffff;
     text-align: center; /*Alínea el texto al centro*/
     padding: 30px;
 }
@@ -32,8 +32,8 @@ main{
     padding: 20px;
 }
 footer{
-    background-color: #333333;
-    color:#f5f5f0;
+    background-color: #1a1a1a;
+    color:#717162;
     padding:20px;
 }
 footer ul{
@@ -43,13 +43,14 @@ footer ul{
 }
 footer a{
     text-decoration: none;
-    color: #f5f5f0;
+    color: #7d6e72;
 }
 footer a:hover{
     text-decoration: underline;
+    color: #ff4775;
 }
 nav{
-    background-color: #444444;
+    background-color: #1a1a1a;
     padding: 10px 0px;
 }
 nav ul{ /*Solo los ul dentro de un nav*/
@@ -63,10 +64,10 @@ nav ul{ /*Solo los ul dentro de un nav*/
 }
 nav a{
     text-decoration: none; /*Le saca el subrayado a los enlaces*/
-    color:#f5f5f0;
+    color: #a7a7a7;
 }
 nav a:hover{ /*:hover -> cuando el mouse está encima*/
-    color:tomato;
+    color:#ff4775;
 }
 .cards{
     display: flex;
@@ -75,13 +76,13 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
 }
 .cards article{
     flex: 1 1 200px;
-    background-color: #f5f5f0;
+    background-color: #1a1a1a;
     padding: 20px;
     border-radius: 10px;
 }
-/* .cards a{
-    text-align: end;
-} */
+.cards a{
+    color: #ff4775;
+}
 .cards img{
     max-width: 100%;
     height: auto;
@@ -103,7 +104,7 @@ iframe{
     gap: 20px;
 }
 .resenas article{
-    background-color: #f5f5f0;
+    background-color: #1a1a1a;
     padding: 20px;
     border-radius: 10px;
 }
@@ -122,15 +123,16 @@ input[type="email"], input[type="text"], select, textarea{
     width: 100%;
     box-sizing: border-box;
     padding: 5px;
-    border: 1px solid #999999;
+    border: 3px solid #c309b8;
     border-radius: 6px;
     font-family: inherit; /*Para que usen la fuente del Body*/
     outline: none;
 }
 input:focus, select:focus, textarea:focus{
-    border-color: tomato;
+    border: 3px solid #ff4775;
 }
 fieldset{
+    border-color: #c309b8; /*pendiente: cambiar color al clickear*/
     flex: 0 0 100px;
     padding: 10px;
     border-radius: 10px;
@@ -150,11 +152,13 @@ fieldset input[type="radio"]{
     display: flex;
     flex-wrap: wrap;
     align-self: center;
-    gap: 30px;
+    gap: 60px;
 }
 textarea{
     resize: vertical;
     max-height: 300px;
+    background-color: #161616;
+    color: #ffffff;
 }
 .fila{
     display: flex;
@@ -166,10 +170,12 @@ button[type="submit"]{
     padding: 5px;
     font-family: inherit;
     border-radius: 10px;
+    color: #000000;
+    background-color: #dcdcdc;
 }
 button[type="submit"]:hover{
-    background-color: #444444;
-    color: #f5f5f0;
+    background-color: #ff4775;
+    color: #ffffff;
     cursor: pointer;
 }
 @media (min-width:768px){
