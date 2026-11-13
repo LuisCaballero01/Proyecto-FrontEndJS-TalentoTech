@@ -186,7 +186,7 @@ button[type="submit"]:hover{
     right: 20px;
     width: 45px;
     height: 45px;
-    background-color: tomato;
+    background-color: #c309b8;
     color: black;
 
     border-radius: 50%;
@@ -200,7 +200,7 @@ button[type="submit"]:hover{
     pointer-events: auto;
 }
 #boton-subir:hover{
-    background-color: blue;
+    background-color: #ff4775;
 }
 @media (min-width:768px){
     .fila{
