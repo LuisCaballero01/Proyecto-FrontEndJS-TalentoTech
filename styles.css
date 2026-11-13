@@ -1,3 +1,6 @@
+html{
+    scroll-behavior: smooth;
+}
 body{
     background-color: beige;
     font-family: "Momo Trust Display",Montserrat, sans-serif;
@@ -187,6 +190,14 @@ button[type="submit"]:hover{
     color: black;
 
     border-radius: 50%;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: opacity 0.3s;
+}
+#boton-subir.visible{
+    opacity: 1;
+    pointer-events: auto;
 }
 #boton-subir:hover{
     background-color: blue;
