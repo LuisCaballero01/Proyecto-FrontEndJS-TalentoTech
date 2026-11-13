@@ -173,9 +173,23 @@ button[type="submit"]:hover{
     cursor: pointer;
 }
 #boton-subir{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+
     position: fixed;
     bottom: 20px;
     right: 20px;
+    width: 45px;
+    height: 45px;
+    background-color: tomato;
+    color: black;
+
+    border-radius: 50%;
+}
+#boton-subir:hover{
+    background-color: blue;
 }
 @media (min-width:768px){
     .fila{
