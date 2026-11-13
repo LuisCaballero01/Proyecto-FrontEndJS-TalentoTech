@@ -1,3 +1,6 @@
+html{
+    scroll-behavior: smooth;
+}
 body{
     background-color: #0d0d0d;
     font-family: "Momo Trust Display", sans-serif;
@@ -177,6 +180,33 @@ button[type="submit"]:hover{
     background-color: #ff4775;
     color: #ffffff;
     cursor: pointer;
+}
+#boton-subir{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    background-color: #c309b8;
+    color: black;
+
+    border-radius: 50%;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: opacity 0.3s;
+}
+#boton-subir.visible{
+    opacity: 1;
+    pointer-events: auto;
+}
+#boton-subir:hover{
+    background-color: #ff4775;
 }
 @media (min-width:768px){
     .fila{
