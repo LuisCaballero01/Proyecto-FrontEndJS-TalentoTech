@@ -84,7 +84,12 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
     border-radius: 10px;
 }
 .cards a{
+    color: #c309b8;
+    text-decoration: none;
+}
+.cards a:hover{
     color: #ff4775;
+    text-decoration: underline;
 }
 .cards img{
     max-width: 100%;
@@ -92,7 +97,7 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
 }
 .videos_youtube{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /*300px de mínimo porque es el del iframe que permite que se vea el cartel de 'ver en youtube'*/
+    grid-template-columns: repeat(auto-fit, minmax(min(300px,100%), 1fr));
     gap: 20px;
 
 }
@@ -130,6 +135,14 @@ input[type="email"], input[type="text"], select, textarea{
     border-radius: 6px;
     font-family: inherit; /*Para que usen la fuente del Body*/
     outline: none;
+}
+input[type="email"], input[type="text"]{
+    background-color: #161616;
+    color: #ffffff;
+}
+select{
+    background-color: #161616;
+    color: #ffffff;
 }
 input:focus, select:focus, textarea:focus{
     border: 3px solid #ff4775;
@@ -193,17 +206,22 @@ button[type="submit"]:hover{
     width: 45px;
     height: 45px;
     background-color: #c309b8;
-    color: black;
-
+    color: #ffffff;
+    z-index: 10;
     border-radius: 50%;
 
-    opacity: 0;
+    transition: opacity 0.3s, visibility 0.3s;
     pointer-events: none;
-    transform: opacity 0.3s;
+    opacity: 0;
+    visibility: hidden;
+}
+#boton-subir i{
+    -webkit-text-stroke: 1px currentColor;
 }
 #boton-subir.visible{
-    opacity: 1;
     pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
 }
 #boton-subir:hover{
     background-color: #ff4775;
