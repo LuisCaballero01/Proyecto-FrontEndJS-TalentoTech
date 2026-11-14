@@ -107,17 +107,17 @@
                 <div class="campo">
                     <label for="motivo">Motivo</label>
                     <select id="motivo" name="MotivoDelFormulario" required>
-                        <option value="" disabled selected>Elegí un motivo</option>
-                        <option value="Sugerencia">Sugerencia</option>
+                        <option value="" disabled selected id="motivo-disabled">Elegí un motivo</option>
                         <option value="Feedback">Feedback</option>
-                        <option value="Puntuacion">Puntuación de juegos</option>
+                        <option value="Resenia">Reseña</option>
+                        <option value="Sugerencia">Sugerencia</option>
                         <option value="Otro">Otro</option>
                     </select>
                 </div>
-                <div class="campo">
-                    <label for="juego">Juego (opcional)</label>
+                <div class="campo oculto" id="campo-juego">
+                    <label for="juego">Juego <span id="aviso-juego">(opcional)</span></label>
                     <select id="juego" name="JuegoQueRecibeFeedback">
-                        <option value="" disabled selected>Elegí un juego</option>
+                        <option value="" disabled selected id="juego-disabled">Elegí un juego</option>
                         <option value="El Ascenso">El Ascenso</option>
                         <option value="Zapping">Zapping</option>
                     </select>
@@ -132,35 +132,37 @@
                         <input type="email" id="email" name="email" placeholder="Para que te contactemos">
                     </div>
                 </div>
-                <p>¿Qué te pareció el juego? (Muy malo = 1 | Muy bueno = 5)</p>
-                <div class="puntuaciones">
-                    <fieldset>
-                        <legend>Sonido</legend>
-                        <label><input type="radio" name="SonidoFeedback" value="1">1</label>
-                        <label><input type="radio" name="SonidoFeedback" value="2">2</label>
-                        <label><input type="radio" name="SonidoFeedback" value="3">3</label>
-                        <label><input type="radio" name="SonidoFeedback" value="4">4</label>
-                        <label><input type="radio" name="SonidoFeedback" value="5">5</label>
-                    </fieldset>
-                    <fieldset>
-                        <legend>Música</legend>
-                        <label><input type="radio" name="MusicaFeedback" value="1">1</label>
-                        <label><input type="radio" name="MusicaFeedback" value="2">2</label>
-                        <label><input type="radio" name="MusicaFeedback" value="3">3</label>
-                        <label><input type="radio" name="MusicaFeedback" value="4">4</label>
-                        <label><input type="radio" name="MusicaFeedback" value="5">5</label>
-                    </fieldset>
-                    <fieldset>
-                        <legend>Dificultad</legend>
-                        <label><input type="radio" name="DificultadFeedback" value="1">1</label>
-                        <label><input type="radio" name="DificultadFeedback" value="2">2</label>
-                        <label><input type="radio" name="DificultadFeedback" value="3">3</label>
-                        <label><input type="radio" name="DificultadFeedback" value="4">4</label>
-                        <label><input type="radio" name="DificultadFeedback" value="5">5</label>
-                    </fieldset>
+                <div id="bloque-puntuaciones" class="oculto">
+                    <p>¿Qué te pareció el juego? (Muy malo = 1 | Muy bueno = 5) <span id="aviso-puntuaciones">(opcional)</span></p>
+                    <div class="puntuaciones">
+                        <fieldset>
+                            <legend>Sonido</legend>
+                            <label><input type="radio" name="SonidoFeedback" value="1">1</label>
+                            <label><input type="radio" name="SonidoFeedback" value="2">2</label>
+                            <label><input type="radio" name="SonidoFeedback" value="3">3</label>
+                            <label><input type="radio" name="SonidoFeedback" value="4">4</label>
+                            <label><input type="radio" name="SonidoFeedback" value="5">5</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Música</legend>
+                            <label><input type="radio" name="MusicaFeedback" value="1">1</label>
+                            <label><input type="radio" name="MusicaFeedback" value="2">2</label>
+                            <label><input type="radio" name="MusicaFeedback" value="3">3</label>
+                            <label><input type="radio" name="MusicaFeedback" value="4">4</label>
+                            <label><input type="radio" name="MusicaFeedback" value="5">5</label>
+                        </fieldset>
+                        <fieldset>
+                            <legend>Dificultad</legend>
+                            <label><input type="radio" name="DificultadFeedback" value="1">1</label>
+                            <label><input type="radio" name="DificultadFeedback" value="2">2</label>
+                            <label><input type="radio" name="DificultadFeedback" value="3">3</label>
+                            <label><input type="radio" name="DificultadFeedback" value="4">4</label>
+                            <label><input type="radio" name="DificultadFeedback" value="5">5</label>
+                        </fieldset>
+                    </div>
                 </div>
                 <label for="mensaje">Dejanos tu mensaje</label>
-                <textarea id="mensaje" name="Mensaje" rows="5"></textarea>
+                <textarea id="mensaje" name="Mensaje" rows="5" required></textarea>
                 <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
                 <button type="submit">Enviar</button>
             </form>
