@@ -73,11 +73,8 @@ nav a{
 nav a:hover{ /*:hover -> cuando el mouse está encima*/
     color:#ff4775;
 }
-section{
+#proyectos, #videos, #resenias, #contacto{
     padding-top: 50px;
-}
-#quienes-somos{
-    padding-top: 0;
 }
 .cards{
     display: flex;
@@ -112,6 +109,12 @@ iframe{
     aspect-ratio: 16/9;
     width: 100%;
     border: 0;
+}
+#iframe-el-ascenso, #iframe-zapping{
+    display: block;
+    max-width: min(800px, 100%);
+    height: auto;
+    margin: 2rem auto;
 }
 .resenas{
     display: grid;
