@@ -23,6 +23,7 @@ header img{
 }
 h2{
     margin:0;
+    padding-bottom: 5px;
 }
 header p{ /*Degradado lineal para el texto que acompaña el logo de la web*/
     background: linear-gradient(90deg, #c309b8, #cc0034);
@@ -71,6 +72,12 @@ nav a{
 }
 nav a:hover{ /*:hover -> cuando el mouse está encima*/
     color:#ff4775;
+}
+section{
+    padding-top: 50px;
+}
+#quienes-somos{
+    padding-top: 0;
 }
 .cards{
     display: flex;
@@ -126,6 +133,7 @@ form{
 }
 form label{
     display: block;
+    padding-bottom: 3px;
 }
 input[type="email"], input[type="text"], select, textarea{
     width: 100%;

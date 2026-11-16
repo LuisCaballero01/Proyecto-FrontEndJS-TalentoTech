@@ -8,15 +8,17 @@ const avisoJuego = document.querySelector("#aviso-juego");
 const avisoPuntuaciones = document.querySelector("#aviso-puntuaciones");
 
 
-selectMotivo.addEventListener("change", () => {
+selectMotivo.addEventListener("change", actualizarFormulario);
+
+window.addEventListener("scroll", visibilidadBotonSubir);
+
+
+function actualizarFormulario(){
     const motivo = selectMotivo.value;
     const mostrar = motivo === "Feedback" || motivo === "Resenia";
     const obligatorio = motivo === "Resenia";
     configurarCampos(mostrar, obligatorio);
-});
-
-window.addEventListener("scroll", visibilidadBotonSubir);
-
+}
 
 function visibilidadBotonSubir(){
     botonSubir.classList.toggle("visible", navSecciones.getBoundingClientRect().bottom < 0);
