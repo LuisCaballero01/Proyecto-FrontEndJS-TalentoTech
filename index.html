@@ -162,7 +162,8 @@
                 </div>
                 <div>
                     <label for="mensaje">Dejanos tu mensaje</label>
-                    <textarea id="mensaje" name="Mensaje" rows="5" required></textarea>
+                    <textarea id="mensaje" name="Mensaje" rows="5" maxlength="999" required></textarea>
+                    <p id="contador-caracteres">0/999</p>
                     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
                 </div>
                 <button type="submit">Enviar</button>
