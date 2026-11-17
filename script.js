@@ -8,6 +8,14 @@ const avisoJuego = document.querySelector("#aviso-juego");
 const avisoPuntuaciones = document.querySelector("#aviso-puntuaciones");
 const mensaje = document.querySelector("#mensaje");
 const contadorCaracteres = document.querySelector("#contador-caracteres");
+const formContacto = document.querySelector("#formulario-contacto");
+const botonEnviar = formContacto.querySelector("button[type='submit']");
+const mensajeExito = document.querySelector("#mensaje-exitoso");
+const mensajeError = document.querySelector("#mensaje-error");
+const botonOtroMensaje = document.querySelector("#boton-otro-mensaje");
+
+
+formContacto.addEventListener("submit", enviarFormulario);
 
 mensaje.addEventListener("input", actualizarContadorCaracteres);
 actualizarContadorCaracteres();
@@ -16,6 +24,43 @@ selectMotivo.addEventListener("change", actualizarFormulario);
 actualizarFormulario();
 
 window.addEventListener("scroll", visibilidadBotonSubir);
+
+botonOtroMensaje.addEventListener("click", () => {
+    mensajeExito.classList.add("oculto");
+    formContacto.classList.remove("oculto");
+})
+
+async function enviarFormulario(evento){
+    evento.preventDefault();
+    mensajeError.classList.add("oculto");
+    botonEnviar.disabled = true;
+    botonEnviar.textContent = "Enviando...";
+    try{
+        const respuesta = await fetch(formContacto.action, {
+            method: "POST",
+            body: new FormData(formContacto),
+            headers: {Accept: "application/json"}
+        });
+        if (respuesta.ok){
+            formContacto.classList.add("oculto");
+            mensajeExito.classList.remove("oculto");
+            formContacto.reset();
+            actualizarFormulario();
+            actualizarContadorCaracteres();
+        }
+        else{
+            mensajeError.classList.remove("oculto");
+        }
+    }
+    catch{
+        mensajeError.classList.remove("oculto");
+    }
+    finally{
+        botonEnviar.disabled = false;
+        botonEnviar.textContent = "Enviar";
+
+    }
+}
 
 function actualizarContadorCaracteres(){
     const caracteresActual = mensaje.value.length;

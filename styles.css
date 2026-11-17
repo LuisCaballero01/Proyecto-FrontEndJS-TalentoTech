@@ -195,7 +195,7 @@ textarea{
 .oculto{
     display: none !important;
 }
-button[type="submit"]{
+button[type="submit"], #boton-otro-mensaje{
     align-self: center;
     padding: 5px;
     font-family: inherit;
@@ -203,10 +203,21 @@ button[type="submit"]{
     color: #000000;
     background-color: #dcdcdc;
 }
-button[type="submit"]:hover{
+button[type="submit"]:hover:not(:disabled), #boton-otro-mensaje:hover{
     background-color: #ff4775;
     color: #ffffff;
     cursor: pointer;
+}
+#mensaje-exitoso{
+    text-align: center;
+    background-color: #1a1a1a;
+    padding: 10px;
+    border-radius: 10px;
+}
+#mensaje-error{
+    text-align: center;
+    color: #cc0034;
+    margin: 0;
 }
 #boton-subir{
     display: flex;
@@ -276,6 +287,10 @@ option{
     form{
         max-width: 600px;
         margin:0 auto;
+    }
+    #mensaje-exitoso{
+        max-width: 600px;
+        margin: 0 auto;
     }
 }
 /* * {

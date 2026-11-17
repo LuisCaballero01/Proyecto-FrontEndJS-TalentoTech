@@ -102,7 +102,7 @@
         </section>
         <section id="contacto">
             <h2>Contacto</h2>
-            <form action="https://formspree.io/f/xqpqzqej" method="POST">
+            <form id="formulario-contacto" action="https://formspree.io/f/xqpqzqej" method="POST">
                 <div class="campo">
                     <label for="motivo">Motivo</label>
                     <select id="motivo" name="MotivoDelFormulario" required>
@@ -166,8 +166,13 @@
                     <p id="contador-caracteres">0/999</p>
                     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
                 </div>
+                <p id="mensaje-error" class="oculto" role="alert">Lo sentimos pero no hemos podido recibir tu mensaje, intentalo nuevamente.</p>
                 <button type="submit">Enviar</button>
             </form>
+            <div id="mensaje-exitoso" class="oculto" role="status">
+                <h3>¡Gracias por tu mensaje!</h3>
+                <button type="button" id="boton-otro-mensaje">Enviar otro mensaje</button>
+            </div>
         </section>
     </main>
     <footer>
