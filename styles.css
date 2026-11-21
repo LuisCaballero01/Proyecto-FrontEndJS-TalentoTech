@@ -66,18 +66,15 @@ nav ul{ /*Solo los ul dentro de un nav*/
     gap: 15px 20px; /*Separación entre cada elemento*/
     justify-content: center; /*Justifica el contenido centrandolo*/
 }
-nav a{
+nav a, #enlace-juego-itch-io{
     text-decoration: none; /*Le saca el subrayado a los enlaces*/
     color: #a7a7a7;
 }
 nav a:hover{ /*:hover -> cuando el mouse está encima*/
     color:#ff4775;
 }
-section{
+#proyectos, #videos, #resenias, #contacto{
     padding-top: 50px;
-}
-#quienes-somos{
-    padding-top: 0;
 }
 .cards{
     display: flex;
@@ -85,16 +82,21 @@ section{
     gap: 30px;
 }
 .cards article{
+    display: flex;
+    flex-direction: column;
     flex: 1 1 200px;
     background-color: #1a1a1a;
     padding: 20px;
     border-radius: 10px;
+    margin-top: auto;
 }
 .cards a{
+    display: block;
+    text-align: center;
     color: #c309b8;
     text-decoration: none;
 }
-.cards a:hover{
+.cards a:hover, #enlace-juego-itch-io:hover{
     color: #ff4775;
     text-decoration: underline;
 }
@@ -112,6 +114,12 @@ iframe{
     aspect-ratio: 16/9;
     width: 100%;
     border: 0;
+}
+#iframe-el-ascenso, #iframe-zapping{
+    display: block;
+    max-width: min(800px, 100%);
+    height: auto;
+    margin: 2rem auto;
 }
 .resenas{
     display: grid;
