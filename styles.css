@@ -73,7 +73,7 @@ nav a, #enlace-juego-itch-io{
 nav a:hover{ /*:hover -> cuando el mouse está encima*/
     color:#ff4775;
 }
-#proyectos, #videos, #resenias, #contacto{
+#proyectos, #videos, #opiniones, #contacto{
     padding-top: 50px;
 }
 .cards{
@@ -88,13 +88,13 @@ nav a:hover{ /*:hover -> cuando el mouse está encima*/
     background-color: #1a1a1a;
     padding: 20px;
     border-radius: 10px;
-    margin-top: auto;
 }
 .cards a{
     display: block;
     text-align: center;
     color: #c309b8;
     text-decoration: none;
+    margin-top: auto;
 }
 .cards a:hover, #enlace-juego-itch-io:hover{
     color: #ff4775;
