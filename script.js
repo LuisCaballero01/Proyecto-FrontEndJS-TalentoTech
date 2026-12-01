@@ -13,7 +13,29 @@ const botonEnviar = formContacto.querySelector("button[type='submit']");
 const mensajeExito = document.querySelector("#mensaje-exitoso");
 const mensajeError = document.querySelector("#mensaje-error");
 const botonOtroMensaje = document.querySelector("#boton-otro-mensaje");
+const clima = document.querySelector("#clima");
+const descripcionesClima = {
+    0: "Despejado",
+    1: "Mayormente despejado",
+    2: "Parcialmente nublado",
+    3: "Nublado",
+    45: "Niebla",
+    48: "Niebla",
+    51: "Llovizna",
+    53: "Llovizna",
+    55: "Llovizna",
+    61: "Lluvia",
+    63: "Lluvia",
+    65: "Lluvia",
+    80: "Chubascos",
+    81: "Chubascos",
+    82: "Chubascos",
+    95: "Tormenta",
+    96: "Tormenta",
+    99: "Tormenta"
+};
 
+cargaClima();
 
 formContacto.addEventListener("submit", enviarFormulario);
 
@@ -29,6 +51,22 @@ botonOtroMensaje.addEventListener("click", () => {
     mensajeExito.classList.add("oculto");
     formContacto.classList.remove("oculto");
 })
+
+async function cargaClima(){
+    try{
+        const respuesta = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.59&longitude=-58.64&current=temperature_2m,weather_code&timezone=auto");
+        if (!respuesta.ok){
+            throw new Error("Datos del clima no recibidos.");
+        }
+        const datos = await respuesta.json();
+        const descripcion = descripcionesClima[datos.current.weather_code] || "Sin datos";
+        clima.textContent = `Hurlingham: ${datos.current.temperature_2m} °C, ${descripcion}`;
+        
+    }
+    catch{
+        clima.textContent = "Clima no disponible.";
+    }
+}
 
 async function enviarFormulario(evento){
     evento.preventDefault();
