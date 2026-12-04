@@ -152,6 +152,32 @@ input[type="email"], input[type="text"], select, textarea{
     font-family: inherit; /*Para que usen la fuente del Body*/
     outline: none;
 }
+#form-clima{
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    max-width: none;
+    margin: 20px 0 0;
+}
+#form-clima label{
+    flex-basis: 100%;
+    padding-bottom: 0;
+    font-size: 0.85rem;
+}
+#form-clima input{
+    width: auto;
+    flex: 1 1 150px;
+    max-width: 250px;
+    border-width: 2px;
+    font-size: 0.85rem;
+}
+#form-clima button{
+    font-size: 0.85rem;
+}
+#open-meteo{
+    font-size: 0.7rem;
+}
 ::placeholder{
     color: #676767;
 }

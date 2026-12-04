@@ -34,9 +34,12 @@ const descripcionesClima = {
     96: "Tormenta",
     99: "Tormenta"
 };
+const formClima = document.querySelector("#form-clima");
+const inputCiudad = document.querySelector("#ciudad");
 
-cargaClima();
+cargarClima("Hurlingham", "Argentina", -34.59, -58.64);
 
+formClima.addEventListener("submit", actualizarClimaPorCiudad);
 formContacto.addEventListener("submit", enviarFormulario);
 
 mensaje.addEventListener("input", actualizarContadorCaracteres);
@@ -52,16 +55,45 @@ botonOtroMensaje.addEventListener("click", () => {
     formContacto.classList.remove("oculto");
 })
 
-async function cargaClima(){
+async function actualizarClimaPorCiudad(evento){
+    evento.preventDefault();
+    const nombreCiudad = inputCiudad.value.trim();
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(nombreCiudad)}&count=1&language=es`;
+    
     try{
-        const respuesta = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.59&longitude=-58.64&current=temperature_2m,weather_code&timezone=auto");
+        const respuesta = await fetch(url);
+        if (!respuesta.ok){
+            clima.textContent = "No se pudo buscar la ciudad.";
+            return;
+        }
+    
+        const datos = await respuesta.json();
+
+        if (!datos.results){
+            clima.textContent = "No se encontró la ciudad.";
+            return;
+        }
+        
+        const lugar = datos.results[0];
+
+        cargarClima(lugar.name, lugar.country, lugar.latitude, lugar.longitude);
+    }
+    catch{
+        clima.textContent = "No se pudo buscar la ciudad.";
+    }
+
+    
+}
+
+async function cargarClima(nombreCiudad, nombrePaisDeCiudad, latitud, longitud){
+    try{
+        const respuesta = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitud}&longitude=${longitud}&current=temperature_2m,weather_code&timezone=auto`);
         if (!respuesta.ok){
             throw new Error("Datos del clima no recibidos.");
         }
         const datos = await respuesta.json();
         const descripcion = descripcionesClima[datos.current.weather_code] || "Sin datos";
-        clima.textContent = `Hurlingham: ${datos.current.temperature_2m} °C, ${descripcion}`;
-        
+        clima.textContent = `${nombreCiudad}, ${nombrePaisDeCiudad}: ${datos.current.temperature_2m} °C, ${descripcion}`;
     }
     catch{
         clima.textContent = "Clima no disponible.";

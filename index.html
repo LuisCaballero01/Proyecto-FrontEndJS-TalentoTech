@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width,  initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Momo+Trust+Display&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=family=Momo+Trust+Display&display=swap"
     
         rel="stylesheet"> <!-- display=swap carga fuentes por defecto hasta que se carguen las fuentes finales -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -182,8 +182,15 @@
             <li><a href="https://gd.games/LLNenterprise"><i class="fa-solid fa-gamepad fa-fw"></i>gd.games</a></li>
             <li><a href="https://www.instagram.com/llnenterprise"><i class="fa-brands fa-instagram fa-fw"></i>Instagram</a></li>
         </ul>
-        <p id="clima">Cargando datos del clima...</p>
-        <p><a href="https://open-meteo.com/">Datos provistos por Open-Meteo.com</a></p>
+        <div>
+            <form id="form-clima">
+                <label for="ciudad">Clima en otra ciudad:</label>
+                <input type="text" id="ciudad" name="ciudad" placeholder="Ej: Morón" required>
+                <button type="submit">Buscar</button>
+            </form>
+            <p id="clima">Cargando datos del clima...</p>
+            <p id="open-meteo"><a href="https://open-meteo.com/">Datos provistos por Open-Meteo.com</a></p>
+        </div>
         <p>&copy; LLNenterprise</p>
     </footer>
     <a href="#inicio" id="boton-subir" aria-label="Volver arriba"><i class="fa-solid fa-arrow-up"></i></a>
