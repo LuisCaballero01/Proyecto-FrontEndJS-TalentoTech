@@ -1,3 +1,5 @@
+import { juegos } from "./datos.js";
+
 const selectMotivo = document.querySelector("#motivo");
 const selectJuego = document.querySelector("#juego");
 const bloquePuntuaciones = document.querySelector("#bloque-puntuaciones");
@@ -26,9 +28,8 @@ export function iniciarFormulario(){
     
     actualizarContadorCaracteres();
     actualizarFormulario();
+    cargarOptions();
 }
-
-
 
 async function enviarFormulario(evento){
     evento.preventDefault();
@@ -87,5 +88,16 @@ function configurarCampos(hayQueMostrar, esObligatorio){
     radiosPuntuacion.forEach(radio => {
         radio.disabled = !hayQueMostrar;
         radio.required = esObligatorio;
+    });
+}
+
+function cargarOptions(){
+    juegos.forEach(juego =>{
+        const option = document.createElement("option");
+
+        option.textContent = juego.titulo;
+        option.value = juego.titulo;
+
+        selectJuego.appendChild(option);
     });
 }
