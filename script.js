@@ -36,8 +36,15 @@ const descripcionesClima = {
 };
 const formClima = document.querySelector("#form-clima");
 const inputCiudad = document.querySelector("#ciudad");
+const ultimaCiudad = leerUltimaCiudad();
 
-cargarClima("Hurlingham", "Argentina", -34.59, -58.64);
+
+if (ultimaCiudad){
+    cargarClima(ultimaCiudad.nombre, ultimaCiudad.pais, ultimaCiudad.latitud, ultimaCiudad.longitud);
+}
+else{
+    cargarClima("Hurlingham", "Argentina", -34.59, -58.64);
+}
 
 formClima.addEventListener("submit", actualizarClimaPorCiudad);
 formContacto.addEventListener("submit", enviarFormulario);
@@ -76,6 +83,13 @@ async function actualizarClimaPorCiudad(evento){
         
         const lugar = datos.results[0];
 
+        guardarUltimaCiudad({
+            nombre: lugar.name,
+            pais: lugar.country,
+            latitud: lugar.latitude,
+            longitud: lugar.longitude
+        })
+
         cargarClima(lugar.name, lugar.country, lugar.latitude, lugar.longitude);
     }
     catch{
@@ -97,6 +111,30 @@ async function cargarClima(nombreCiudad, nombrePaisDeCiudad, latitud, longitud){
     }
     catch{
         clima.textContent = "Clima no disponible.";
+    }
+}
+
+function guardarUltimaCiudad(unaCiudad){
+    try{
+        localStorage.setItem("ultimaCiudad", JSON.stringify(unaCiudad));
+    }
+    catch{
+
+    }
+}
+
+function leerUltimaCiudad(){
+    try{
+        const ciudad = localStorage.getItem("ultimaCiudad");
+
+        if (!ciudad){
+            return null;
+        }
+
+        return JSON.parse(ciudad);
+    }
+    catch{
+        return null;
     }
 }
 
