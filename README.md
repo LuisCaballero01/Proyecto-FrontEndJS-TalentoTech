@@ -13,7 +13,7 @@ Esta es la web para LLN Enterprise, un grupo de 3 estudiantes de la Licenciatura
 ## Tecnologías
 - HTML: para crear una estructura haciendo uso de etiquetas semánticas para tener el contenido organizado.
 - CSS: para darle estilo, colores y suavizados.
-- JavaScript: para darle atractivo y hacer dinámico el formulario, variando la obligatoriedad de los campos según la elección del tipo de mensaje y con un contador de caracteres para la longitud máxima del mismo. También agrega un botón que lleva al inicio de la web y muestra el clima en el footer.
+- JavaScript: para darle atractivo y hacer dinámico el formulario, variando la obligatoriedad de los campos según la elección del tipo de mensaje y con un contador de caracteres para la longitud máxima del mismo. También agrega un botón que lleva al inicio de la web y muestra el clima en el footer, recordando la última ciudad consultada con `localStorage`. Está organizado en módulos: formulario de contacto, clima y botón para subir.
 - YouTube e itch.io: Para la carga de videos y juegos utilizando iframes.
 - Formspree: Para conectar el formulario y recibir los mensajes enviados.
 - Open-Meteo: Para conectar con su API y recibir el clima del footer, permitiendo al usuario elegir una ciudad de donde consultar el clima.
